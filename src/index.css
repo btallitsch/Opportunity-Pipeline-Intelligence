@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #080a0e;
+  --bg-secondary: #0d1117;
+  --bg-card: #161b22;
+  --bg-elevated: #21262d;
+  --border: #30363d;
+  --border-subtle: #21262d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+  --gold: #f0c040;
+  --gold-dim: #d4a017;
+  --green: #3fb950;
+  --red: #f85149;
+  --amber: #d29922;
+  --blue: #58a6ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Score bar animation */
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240,192,64,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(240,192,64,0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease forwards;
+}
+
+.score-bar {
+  animation: fillBar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+/* Glass card */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glass-card:hover {
+  border-color: var(--border);
+}
+
+/* Rank badge */
+.rank-1 { background: linear-gradient(135deg, #f0c040, #d4a017); color: #080a0e; }
+.rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #080a0e; }
+.rank-3 { background: linear-gradient(135deg, #cd7f32, #a0522d); color: #fff; }
+.rank-other { background: var(--bg-elevated); color: var(--text-secondary); }
+
+/* Score tier colors */
+.score-excellent { color: var(--green); }
+.score-good      { color: var(--gold); }
+.score-fair      { color: var(--amber); }
+.score-low       { color: var(--red); }
+
+.bar-excellent { background: var(--green); }
+.bar-good      { background: var(--gold); }
+.bar-fair      { background: var(--amber); }
+.bar-low       { background: var(--red); }
